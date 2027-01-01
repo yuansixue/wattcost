@@ -57,10 +57,8 @@
   input[type=number]:focus,select:focus{outline:none;border-color:var(--volt-d);box-shadow:0 0 0 3px rgba(217,119,6,.15)}
   .unit{font-size:14px;color:var(--muted);white-space:nowrap;font-weight:600}
   .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
-  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-  .chips button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border:1px solid #cbd5e1;background:#fff;border-radius:999px;cursor:pointer;color:var(--ink2)}
-  .chips button:hover{border-color:#ca8a04;background:#fffbeb}
-  .chips button.on{background:#0b1220;color:#fff;border-color:#0b1220}
+  .state-pick{margin-top:10px}
+  .state-pick option{font-size:15px}
 
   /* results panel — "electric meter" look */
   .results{background:linear-gradient(150deg,#0b1220,#16233d);border-radius:12px;padding:20px;color:#e2e8f0}
@@ -231,8 +229,10 @@
             <input type="number" id="rate" value="0.17" min="0" step="any" inputmode="decimal" aria-describedby="rate-hint">
             <span class="unit">/ kWh</span>
           </div>
-          <div class="hint" id="rate-hint">Printed on your utility bill. State averages below (EIA, approx.).</div>
-          <div class="chips" id="stateChips" role="group" aria-label="Quick-pick state electricity rates"></div>
+          <select id="statePick" class="state-pick" aria-describedby="rate-hint">
+            <option value="">— Or pick a state average (EIA, approx.) —</option>
+          </select>
+          <div class="hint" id="rate-hint">Type the exact rate from your bill, or pick a state above — rates range from ~$0.11 (WA) to ~$0.42 (HI).</div>
         </div>
       </div>
 
@@ -266,7 +266,7 @@
     <ol>
       <li><div><b>Find the appliance's wattage</b><span>It's printed on the label, nameplate or power adapter (e.g. "1500 W"). Or tap a row in the wattage table above to fill it in automatically.</span></div></li>
       <li><div><b>Enter how many hours per day it runs</b><span>A heater might run 4 hours a day; a fridge effectively runs about 8 (it cycles on and off). Estimate honestly — the result scales linearly.</span></div></li>
-      <li><div><b>Enter your electricity rate per kWh</b><span>Copy the "price per kWh" from your utility bill, or tap a state average below the rate box (rates range from ~$0.11 in Washington to ~$0.42 in Hawaii — the same appliance can cost 4× more to run depending on where you live). Results update instantly as you type — try changing the numbers to compare appliances.</span></div></li>
+      <li><div><b>Enter your electricity rate per kWh</b><span>Type the exact rate from your utility bill, or pick a state average from the dropdown below the rate box (rates range from ~$0.11 in Washington to ~$0.42 in Hawaii — the same appliance can cost 4× more to run depending on where you live). Results update instantly as you type — try changing the numbers to compare appliances.</span></div></li>
     </ol>
   </div>
 
@@ -333,8 +333,11 @@
   ];
   var $ = function(id){return document.getElementById(id)};
   var STATES = [
-    ["US avg", 0.17], ["CA", 0.33], ["NY", 0.26], ["TX", 0.15], ["FL", 0.15],
-    ["GA", 0.14], ["AZ", 0.15], ["WA", 0.11], ["MA", 0.31], ["HI", 0.42]
+    ["US average", 0.17], ["Alabama", 0.15], ["Arizona", 0.15], ["California", 0.33],
+    ["Colorado", 0.14], ["Florida", 0.15], ["Georgia", 0.14], ["Hawaii", 0.42],
+    ["Illinois", 0.17], ["Massachusetts", 0.31], ["Michigan", 0.18], ["New York", 0.26],
+    ["North Carolina", 0.13], ["Ohio", 0.16], ["Oregon", 0.13], ["Pennsylvania", 0.18],
+    ["Tennessee", 0.13], ["Texas", 0.15], ["Washington", 0.11]
   ];
   function fmt(n){return '$' + n.toFixed(2)}
   function calc(){
@@ -372,27 +375,27 @@
       body.appendChild(tr);
     });
   }
-  function renderChips(){
-    var box = $('stateChips');
-    box.innerHTML = '';
-    var cur = parseFloat($('rate').value)||0;
-    STATES.forEach(function(st){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = st[0] + ' $' + st[1].toFixed(2);
-      if (Math.abs(cur - st[1]) < 0.001) b.className = 'on';
-      b.addEventListener('click', function(){
-        $('rate').value = st[1];
-        calc(); renderTable(); renderChips();
-      });
-      box.appendChild(b);
+  function fillStateSelect(){
+    var sel = $('statePick');
+    sel.innerHTML = '<option value="">— Or pick a state average (EIA, approx.) —</option>';
+    STATES.forEach(function(st, i){
+      var o = document.createElement('option');
+      o.value = i;
+      o.textContent = st[0] + ' ≈ $' + st[1].toFixed(2) + '/kWh';
+      sel.appendChild(o);
     });
   }
-  ['power','unit','hours','rate'].forEach(function(id){
-    $(id).addEventListener('input', function(){ if(id==='hours'||id==='rate'){ renderTable(); if(id==='rate') renderChips(); } calc(); });
-    $(id).addEventListener('change', function(){ if(id==='hours'||id==='rate'){ renderTable(); if(id==='rate') renderChips(); } calc(); });
+  $('statePick').addEventListener('change', function(){
+    if (this.value === '') return;
+    var st = STATES[+this.value];
+    $('rate').value = st[1];
+    calc(); renderTable();
   });
-  renderTable(); renderChips(); calc();
+  ['power','unit','hours','rate'].forEach(function(id){
+    $(id).addEventListener('input', function(){ if(id==='hours'||id==='rate'){ renderTable(); if(id==='rate') $('statePick').value=''; } calc(); });
+    $(id).addEventListener('change', function(){ if(id==='hours'||id==='rate'){ renderTable(); if(id==='rate') $('statePick').value=''; } calc(); });
+  });
+  fillStateSelect(); renderTable(); calc();
 })();
 </script>
 </body>
