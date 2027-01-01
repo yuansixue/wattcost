@@ -113,8 +113,18 @@
     .res-grid{grid-template-columns:1fr 1fr}
     .res .v{font-size:17px}
     .steps-note span{font-size:12px;padding:5px 10px}
-    th,td{padding:10px 12px}
     h2.sec{margin-top:36px}
+    /* appliance table → stacked cards on mobile: no horizontal scrolling at all */
+    .table-wrap{overflow:visible;border:none;border-radius:0;background:none}
+    table{min-width:0;border-collapse:separate;border-spacing:0 10px;font-size:14.5px}
+    thead{display:none}
+    tr{display:block;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+    td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;white-space:normal;border-bottom:none;padding:5px 14px;text-align:right}
+    td::before{content:attr(data-label);font-size:12.5px;color:var(--muted);font-weight:600;text-align:left;flex:none}
+    td:first-child{display:block;padding-top:12px;font-weight:700;font-size:15px;color:var(--ink2);text-align:left}
+    td:last-child{padding-bottom:12px}
+    .pick:hover td{background:none}
+    .pick:active{background:#fef3c7}
   }
   @media(max-width:380px){ .res-grid{grid-template-columns:1fr} }
 </style>
@@ -343,7 +353,9 @@
       var tr = document.createElement('tr');
       tr.className = 'pick';
       tr.title = 'Tap to use ' + w + ' W';
-      tr.innerHTML = '<td>'+name+'</td><td class="num">'+w+' W</td><td class="num">'+fmt(monthly)+'</td>';
+      tr.innerHTML = '<td>'+name+'</td>'
+        + '<td class="num" data-label="Typical power">'+w+' W</td>'
+        + '<td class="num" data-label="≈ Cost / month*">'+fmt(monthly)+'</td>';
       tr.addEventListener('click', function(){
         $('power').value = w; $('unit').value = 'W'; calc();
         window.scrollTo({top:0, behavior:'smooth'});
