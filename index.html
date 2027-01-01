@@ -86,6 +86,13 @@
   .pick:active td{background:#fef3c7}
   .tbl-hint{font-size:12.5px;color:var(--muted);margin-top:8px}
 
+  /* sources & references */
+  .src{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:0}
+  .src li{font-size:14px;color:#37465a;margin:9px 0;line-height:1.65}
+  .src li a{font-weight:600}
+  .src .who{color:var(--muted);font-size:13px}
+  .src-note{font-size:13px;color:var(--muted);margin-top:10px}
+
   /* how to use */
   .how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
   .how ol{list-style:none;margin:0;padding:0;counter-reset:s}
@@ -152,7 +159,8 @@
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript. Works on modern browsers.",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-      "description": "Free online calculator that estimates the electricity cost and kWh usage of any appliance per day, month and year."
+      "dateModified": "2027-01-02",
+      "description": "Free online calculator that estimates the electricity cost and kWh usage of any appliance per day, month and year. Rate data from the U.S. EIA."
     },
     {
       "@type": "HowTo",
@@ -161,16 +169,16 @@
       "step": [
         {"@type":"HowToStep","name":"Find the wattage","text":"Check the appliance label or its power adapter for the wattage (W) — e.g. 1500 W for a space heater."},
         {"@type":"HowToStep","name":"Enter hours used per day","text":"Estimate how many hours per day the appliance runs, e.g. 2 hours."},
-        {"@type":"HowToStep","name":"Enter your electricity rate","text":"Use the rate per kWh printed on your utility bill — US average is about $0.17 per kWh. The calculator shows daily, monthly and yearly cost instantly."}
+        {"@type":"HowToStep","name":"Enter your electricity rate","text":"Use the rate per kWh printed on your utility bill — the 2025 U.S. average residential rate was 17.30¢ per kWh (U.S. EIA). The calculator shows daily, monthly and yearly cost instantly."}
       ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {"@type":"Question","name":"How do you calculate the cost of running an appliance?","acceptedAnswer":{"@type":"Answer","text":"Multiply the appliance wattage (in kilowatts) by the hours used per day to get daily kWh, then multiply by your electricity rate per kWh. Daily cost = (Watts / 1000) × Hours per day × Rate per kWh. Monthly cost multiplies the daily cost by 30; yearly cost multiplies by 365."}},
-        {"@type":"Question","name":"What is the average electricity rate?","acceptedAnswer":{"@type":"Answer","text":"Rates vary by country and region. In the United States the average residential rate is around $0.16–$0.18 per kWh, but it can exceed $0.30 in some states. Check your utility bill for the exact rate and enter it in the calculator for an accurate estimate."}},
+        {"@type":"Question","name":"What is the average electricity rate?","acceptedAnswer":{"@type":"Answer","text":"According to the U.S. Energy Information Administration (EIA), the average U.S. residential electricity price was 17.30¢ per kWh in 2025. State averages vary widely: the all-sector average ranges from about 8.2¢ per kWh in North Dakota to 35.7¢ per kWh in Hawaii. Check your utility bill for the exact rate and enter it in the calculator for an accurate estimate."}},
         {"@type":"Question","name":"How much electricity does a 1000 watt appliance use?","acceptedAnswer":{"@type":"Answer","text":"A 1000 watt (1 kW) appliance running for 1 hour uses 1 kWh of electricity. Running it for 5 hours a day uses 5 kWh per day, or about 150 kWh per month, which at $0.17 per kWh costs roughly $25.50 per month."}},
-        {"@type":"Question","name":"Does leaving appliances plugged in use electricity?","acceptedAnswer":{"@type":"Answer","text":"Many devices draw a small phantom or standby load when plugged in but switched off, typically 1–10 watts each. Over a year that can add up, though far less than active use. Enter the standby wattage and 24 hours a day in the calculator to see the cost."}},
+        {"@type":"Question","name":"Does leaving appliances plugged in use electricity?","acceptedAnswer":{"@type":"Answer","text":"Many devices draw a small phantom or standby load when plugged in but switched off, typically 1–10 watts each. Lawrence Berkeley National Laboratory research estimates these standby loads add up to roughly 5–10% of residential electricity use. Enter the standby wattage and 24 hours a day in the calculator to see the cost."}},
         {"@type":"Question","name":"Why is my actual bill higher than this estimate?","acceptedAnswer":{"@type":"Answer","text":"Utility bills often add fixed service charges, tiered rates, taxes and seasonal adjustments. This calculator estimates the energy cost of a single appliance; your total bill covers every device in the home plus those extra fees."}}
       ]
     }
@@ -232,7 +240,7 @@
           <select id="statePick" class="state-pick" aria-describedby="rate-hint">
             <option value="">— Or pick a state average (EIA, approx.) —</option>
           </select>
-          <div class="hint" id="rate-hint">Type the exact rate from your bill, or pick a state above — rates range from ~$0.11 (WA) to ~$0.42 (HI).</div>
+          <div class="hint" id="rate-hint">Type the exact rate from your bill, or pick a state above — the 2025 U.S. average residential rate was 17.30¢/kWh (<a href="https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php" target="_blank" rel="noopener">EIA</a>); state rates range from ~$0.11 (WA) to ~$0.42 (HI).</div>
         </div>
       </div>
 
@@ -280,6 +288,7 @@
     <li><strong>× your rate:</strong> 3 kWh × $0.17 = <strong>$0.51/day</strong>.</li>
     <li><strong>× 30 = month</strong> (~$15.30), <strong>× 365 = year</strong> (~$186.15).</li>
   </ol>
+  <p class="tbl-hint">This is the same kWh × rate method that underlies government home-energy tools — see the LBNL Home Energy Saver engineering documentation in Sources below.</p>
 
   <!-- FAQ -->
   <h2 class="sec">Frequently asked questions</h2>
@@ -289,7 +298,7 @@
   </details>
   <details class="faq">
     <summary>What is the average electricity rate?</summary>
-    <div class="a"><p>Rates vary by country, state and utility. In the United States the average residential price is about $0.16–$0.18 per kWh, though some regions exceed $0.30/kWh. Your utility bill lists the exact rate — enter it above for an accurate result.</p></div>
+    <div class="a"><p>According to the <a href="https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php" target="_blank" rel="noopener">U.S. Energy Information Administration (EIA)</a>, the average U.S. residential electricity price was <strong>17.30¢ per kWh in 2025</strong>. State averages vary widely: the all-sector average ranges from about 8.2¢/kWh in North Dakota to 35.7¢/kWh in Hawaii — the same appliance can cost 4× more to run depending on where you live. Your utility bill lists the exact rate — enter it above for an accurate result.</p></div>
   </details>
   <details class="faq">
     <summary>How much electricity does a 1000 watt appliance use?</summary>
@@ -297,16 +306,30 @@
   </details>
   <details class="faq">
     <summary>Does leaving appliances plugged in use electricity?</summary>
-    <div class="a"><p>Many devices draw a small "phantom" or standby load when plugged in but switched off, typically 1–10 watts each. Over a year that can add up, though far less than active use. Enter the standby wattage and 24 hours a day in the calculator to see the cost.</p></div>
+    <div class="a"><p>Many devices draw a small "phantom" or standby load when plugged in but switched off, typically 1–10 watts each. <a href="https://standby.lbl.gov/" target="_blank" rel="noopener">Lawrence Berkeley National Laboratory</a> research estimates these standby loads add up to roughly <strong>5–10% of residential electricity use</strong>. Enter the standby wattage and 24 hours a day in the calculator to see the cost.</p></div>
   </details>
   <details class="faq">
     <summary>Why is my actual bill higher than this estimate?</summary>
     <div class="a"><p>Utility bills often add fixed service charges, tiered rates, taxes and seasonal adjustments. This calculator estimates the energy cost of a single appliance; your total bill covers every device in the home plus those extra fees.</p></div>
   </details>
+
+  <!-- sources & references -->
+  <h2 class="sec">Sources &amp; references</h2>
+  <p class="sec-lede">The rates and assumptions on this page are not invented — they come from official U.S. government and national-laboratory sources:</p>
+  <ul class="src">
+    <li><a href="https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php" target="_blank" rel="noopener">EIA — Electricity prices and factors affecting prices</a> <span class="who">— U.S. average residential price: 17.30¢/kWh (2025); all-sector state averages range from 8.2¢ (North Dakota) to 35.7¢ (Hawaii).</span></li>
+    <li><a href="https://www.eia.gov/electricity/monthly/" target="_blank" rel="noopener">EIA — Electric Power Monthly</a> <span class="who">— monthly U.S. generation, sales and price data (edition with data for October 2026, released December 22, 2026).</span></li>
+    <li><a href="https://www.eia.gov/electricity/data/state/" target="_blank" rel="noopener">EIA — Historical state data</a> <span class="who">— annual average electricity price by state; final 2025 data released October 7, 2026.</span></li>
+    <li><a href="https://www.energystar.gov/products" target="_blank" rel="noopener">ENERGY STAR (U.S. EPA) — Energy efficient products</a> <span class="who">— certified appliance efficiency specifications and typical consumption.</span></li>
+    <li><a href="https://standby.lbl.gov/" target="_blank" rel="noopener">LBNL — Standby Power</a> <span class="who">— Lawrence Berkeley National Laboratory research: standby loads ≈ 5–10% of residential electricity use.</span></li>
+    <li><a href="http://hes-documentation.lbl.gov/calculation-methodology/calculation-of-energy-consumption" target="_blank" rel="noopener">LBNL — Home Energy Saver engineering documentation</a> <span class="who">— the calculation methodology behind the U.S. government's home-energy tool: the same kWh × hours × rate math used above.</span></li>
+  </ul>
+  <p class="src-note">Last updated: January 2, 2027. State rates in the dropdown are approximations from EIA annual data and are refreshed each October when final yearly figures are released.</p>
 </main>
 
 <footer>
-  <span class="flogo"><span class="bolt">⚡</span>WattCost</span> · A free electricity cost calculator. Results are estimates based on the values you enter.
+  <span class="flogo"><span class="bolt">⚡</span>WattCost</span> · A free electricity cost calculator. Results are estimates based on the values you enter.<br>
+  Rate data: U.S. EIA (2025 annual averages) · Last updated: January 2, 2027
 </footer>
 
 <script>
