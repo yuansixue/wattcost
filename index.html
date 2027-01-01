@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity Cost Calculator — Appliance &amp; kWh Energy Cost Estimator</title>
+<meta name="description" content="Free online electricity cost calculator. Enter an appliance's wattage, daily usage hours and your electricity rate to see the exact kWh and cost per day, month and year. Includes a common appliance power table.">
+<link rel="canonical" href="https://google.wltg.top/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Electricity Cost Calculator — Appliance &amp; kWh Energy Cost Estimator">
+<meta property="og:description" content="Estimate what any appliance costs to run per day, month or year. Enter wattage, hours and your rate — instant results, no sign-up.">
+<meta property="og:url" content="https://google.wltg.top/">
+<style>
+  :root{--ink:#16202a;--muted:#55657a;--line:#e2e8f0;--brand:#0b6b5b;--brand-d:#085246;--bg:#f6f8fa;--card:#fff;--accent:#e8f4f0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--brand)}
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .logo{font-weight:700;font-size:18px;color:var(--brand-d);text-decoration:none;letter-spacing:-.02em}
+  .tag{font-size:12px;color:var(--muted)}
+  main{padding:34px 20px 70px}
+  h1{font-size:32px;line-height:1.25;margin:0 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--muted);font-size:17px;margin:0 0 26px;max-width:680px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 2px 10px rgba(16,32,48,.04)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  .field{margin-bottom:18px}
+  .row{display:flex;gap:8px;align-items:center}
+  input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink)}
+  input[type=number]:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+  .unit{font-size:14px;color:var(--muted);white-space:nowrap}
+  .results{background:var(--accent);border:1px solid #bfe0d6;border-radius:12px;padding:22px}
+  .results h2{font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:var(--brand-d);margin:0 0 18px}
+  .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .res{background:#fff;border-radius:9px;padding:14px}
+  .res .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .res .v{font-size:24px;font-weight:700;color:var(--brand-d);margin-top:4px;letter-spacing:-.02em}
+  .formula{margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  h2.sec{font-size:23px;margin:44px 0 14px;letter-spacing:-.015em}
+  h3{font-size:17px;margin:26px 0 8px}
+  p{color:#37465a;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 6px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{background:#eef2f6;font-weight:600;color:#334155}
+  td.num,th.num{text-align:right}
+  .pick{cursor:pointer}
+  .pick:hover td{background:var(--accent)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .faq{border-top:1px solid var(--line);padding:14px 0}
+  .faq:last-child{border-bottom:1px solid var(--line)}
+  .faq h3{margin:0 0 6px;font-size:16px}
+  .faq p{margin:0;font-size:14.5px}
+  footer{border-top:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;padding:24px 20px;text-align:center}
+  @media(max-width:680px){.grid{grid-template-columns:1fr}.res-grid{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Electricity Cost Calculator",
+      "url": "https://google.wltg.top/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Works on modern browsers.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "description": "Free online calculator that estimates the electricity cost and kWh usage of any appliance per day, month and year."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"How do you calculate the cost of running an appliance?","acceptedAnswer":{"@type":"Answer","text":"Multiply the appliance wattage (in kilowatts) by the hours used per day to get daily kWh, then multiply by your electricity rate per kWh. Daily cost = (Watts / 1000) × Hours per day × Rate per kWh. Monthly cost multiplies the daily cost by 30; yearly cost multiplies by 365."}},
+        {"@type":"Question","name":"What is the average electricity rate?","acceptedAnswer":{"@type":"Answer","text":"Rates vary by country and region. In the United States the average residential rate is around $0.16–$0.18 per kWh, but it can exceed $0.30 in some states. Check your utility bill for the exact rate and enter it in the calculator for an accurate estimate."}},
+        {"@type":"Question","name":"How much electricity does a 1000 watt appliance use?","acceptedAnswer":{"@type":"Answer","text":"A 1000 watt (1 kW) appliance running for 1 hour uses 1 kWh of electricity. Running it for 5 hours a day uses 5 kWh per day, or about 150 kWh per month, which at $0.17 per kWh costs roughly $25.50 per month."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="https://google.wltg.top/">⚡ WattCost</a>
+    <span class="tag">Free online electricity cost calculator</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Electricity Cost Calculator</h1>
+  <p class="lede">Find out what any appliance really costs to run. Enter its wattage, how many hours you use it each day, and your electricity rate — see the exact kWh and cost per day, month and year instantly.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <div class="field">
+          <label for="power">Appliance power</label>
+          <div class="row">
+            <input type="number" id="power" value="1500" min="0" step="any" inputmode="decimal">
+            <select id="unit" aria-label="Power unit" style="width:96px">
+              <option value="W" selected>Watts (W)</option>
+              <option value="kW">Kilowatts (kW)</option>
+            </select>
+          </div>
+          <div class="hint">Look for the label on the appliance or its power adapter.</div>
+        </div>
+        <div class="field">
+          <label for="hours">Hours used per day</label>
+          <input type="number" id="hours" value="2" min="0" max="24" step="any" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="rate">Electricity rate (per kWh)</label>
+          <div class="row">
+            <span class="unit">$</span>
+            <input type="number" id="rate" value="0.17" min="0" step="any" inputmode="decimal">
+            <span class="unit">/ kWh</span>
+          </div>
+          <div class="hint">US average ≈ $0.17/kWh. Use the rate printed on your utility bill.</div>
+        </div>
+      </div>
+
+      <div class="results" aria-live="polite">
+        <h2>Your results</h2>
+        <div class="res-grid">
+          <div class="res"><div class="k">Energy per day</div><div class="v" id="kwhDay">—</div></div>
+          <div class="res"><div class="k">Cost per day</div><div class="v" id="costDay">—</div></div>
+          <div class="res"><div class="k">Cost per month</div><div class="v" id="costMonth">—</div></div>
+          <div class="res"><div class="k">Cost per year</div><div class="v" id="costYear">—</div></div>
+        </div>
+        <div class="formula" id="formula"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">Common appliance wattage reference</h2>
+  <p>Click any row to fill its typical power into the calculator above. Actual wattage varies by model — always check your appliance's label for an exact figure.</p>
+  <table>
+    <thead><tr><th>Appliance</th><th class="num">Typical power</th><th class="num">Approx. cost / month*</th></tr></thead>
+    <tbody id="appliances"></tbody>
+  </table>
+  <p class="hint">*Estimated at 2 hours per day and $0.17 per kWh. Use the calculator for your own hours and rate.</p>
+
+  <h2 class="sec">How to calculate electricity cost</h2>
+  <p>Electricity is billed in <strong>kilowatt-hours (kWh)</strong>. One kWh is 1,000 watts used for one hour. To estimate what an appliance costs to run:</p>
+  <ol>
+    <li><strong>Convert watts to kilowatts</strong> by dividing the wattage by 1,000 (a 1,500 W heater is 1.5 kW).</li>
+    <li><strong>Multiply by hours used per day</strong> to get daily kWh (1.5 kW × 2 h = 3 kWh/day).</li>
+    <li><strong>Multiply by your electricity rate</strong> to get daily cost (3 kWh × $0.17 = $0.51/day).</li>
+    <li><strong>Multiply by 30 for a month</strong> (~$15.30) or <strong>by 365 for a year</strong> (~$186.15).</li>
+  </ol>
+  <p>The formula in one line: <strong>Daily cost = (Watts ÷ 1000) × Hours/day × Rate per kWh</strong>.</p>
+
+  <h2 class="sec">Frequently asked questions</h2>
+  <div class="faq">
+    <h3>How do you calculate the cost of running an appliance?</h3>
+    <p>Multiply the appliance's power in kilowatts by the hours used per day, then multiply by your rate per kWh. Daily cost = (Watts ÷ 1000) × Hours per day × Rate per kWh. Multiply by 30 for a monthly estimate or 365 for a yearly one.</p>
+  </div>
+  <div class="faq">
+    <h3>What is the average electricity rate?</h3>
+    <p>Rates vary by country, state and utility. In the United States the average residential price is about $0.16–$0.18 per kWh, though some regions exceed $0.30/kWh. Your utility bill lists the exact rate — enter it above for an accurate result.</p>
+  </div>
+  <div class="faq">
+    <h3>How much electricity does a 1000 watt appliance use?</h3>
+    <p>A 1,000 W (1 kW) appliance uses 1 kWh for every hour it runs. Used 5 hours a day, that is 5 kWh per day or roughly 150 kWh per month — about $25.50/month at $0.17 per kWh.</p>
+  </div>
+  <div class="faq">
+    <h3>Does leaving appliances plugged in use electricity?</h3>
+    <p>Many devices draw a small "phantom" or standby load when plugged in but switched off, typically 1–10 watts each. Over a year that can add up, though far less than active use. Enter the standby wattage and 24 hours a day in the calculator to see the cost.</p>
+  </div>
+  <div class="faq">
+    <h3>Why is my actual bill higher than this estimate?</h3>
+    <p>Utility bills often add fixed service charges, tiered rates, taxes and seasonal adjustments. This calculator estimates the energy cost of a single appliance; your total bill covers every device in the home plus those extra fees.</p>
+  </div>
+</main>
+
+<footer>WattCost · A free electricity cost calculator. Results are estimates based on the values you enter.</footer>
+
+<script>
+(function(){
+  var data = [
+    ["Air conditioner (window)", 1000],
+    ["Refrigerator", 150],
+    ["Electric oven", 2400],
+    ["Microwave", 1000],
+    ["Dishwasher", 1200],
+    ["Washing machine", 500],
+    ["Clothes dryer", 3000],
+    ["Space heater", 1500],
+    ["Hair dryer", 1800],
+    ["Vacuum cleaner", 1200],
+    ["Desktop computer", 300],
+    ["Laptop", 60],
+    ["LED light bulb", 10],
+    ["Electric kettle", 2200],
+    ["Toaster", 800],
+    ["Fan", 60],
+    ["TV (LED, 55 in)", 120],
+    ["Water heater (electric)", 4500]
+  ];
+  var $ = function(id){return document.getElementById(id)};
+  var h = parseFloat($('hours').value)||0;
+  var r = parseFloat($('rate').value)||0;
+  function fmt(n){return '$' + n.toFixed(2)}
+  function calc(){
+    var p = parseFloat($('power').value)||0;
+    var unit = $('unit').value;
+    var watts = unit === 'kW' ? p*1000 : p;
+    var hours = parseFloat($('hours').value)||0;
+    var rate = parseFloat($('rate').value)||0;
+    var kwhDay = watts/1000*hours;
+    var costDay = kwhDay*rate;
+    $('kwhDay').textContent = kwhDay.toFixed(2) + ' kWh';
+    $('costDay').textContent = fmt(costDay);
+    $('costMonth').textContent = fmt(costDay*30);
+    $('costYear').textContent = fmt(costDay*365);
+    $('formula').textContent = '(' + watts + ' W ÷ 1000) × ' + hours + ' h/day × $' + rate.toFixed(2) + '/kWh = ' + kwhDay.toFixed(2) + ' kWh/day = ' + fmt(costDay) + '/day';
+  }
+  function renderTable(){
+    var body = $('appliances');
+    body.innerHTML = '';
+    data.forEach(function(row){
+      var name = row[0], w = row[1];
+      var monthly = (w/1000)*h*30*r;
+      var tr = document.createElement('tr');
+      tr.className = 'pick';
+      tr.title = 'Click to use ' + w + ' W';
+      tr.innerHTML = '<td>'+name+'</td><td class="num">'+w+' W</td><td class="num">'+fmt(monthly)+'</td>';
+      tr.addEventListener('click', function(){
+        $('power').value = w; $('unit').value = 'W'; calc();
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+      body.appendChild(tr);
+    });
+  }
+  ['power','unit','hours','rate'].forEach(function(id){
+    $(id).addEventListener('input', function(){ if(id==='hours'||id==='rate') renderTable(); calc(); });
+    $(id).addEventListener('change', function(){ if(id==='hours'||id==='rate') renderTable(); calc(); });
+  });
+  renderTable(); calc();
+})();
+</script>
+</body>
+</html>
