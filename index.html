@@ -55,6 +55,7 @@
   .row{display:flex;gap:8px;align-items:center}
   input[type=number],select{width:100%;padding:13px 14px;font-size:16px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink)}
   input[type=number]:focus,select:focus{outline:none;border-color:var(--volt-d);box-shadow:0 0 0 3px rgba(217,119,6,.15)}
+  .unit-select{flex:none;width:auto;max-width:100%}
   .unit{font-size:14px;color:var(--muted);white-space:nowrap;font-weight:600}
   .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
   .state-pick{margin-top:10px}
@@ -219,7 +220,7 @@
           <label for="power">1 · Appliance power</label>
           <div class="row">
             <input type="number" id="power" value="1500" min="0" step="any" inputmode="decimal" aria-describedby="power-hint">
-            <select id="unit" aria-label="Power unit" style="width:104px">
+            <select id="unit" aria-label="Power unit" class="unit-select">
               <option value="W" selected>Watts (W)</option>
               <option value="kW">Kilowatts (kW)</option>
             </select>
