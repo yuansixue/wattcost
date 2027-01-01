@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity Rates by State (Oct 2026) — Average Price per kWh | WattCost</title>
+<meta name="description" content="Average residential electricity price for all 50 US states + DC, from official EIA data: cents per kWh, year-over-year change and typical monthly bill at 900 kWh. Updated monthly.">
+<link rel="canonical" href="https://google.wltg.top/electricity-rates-by-state.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Electricity Rates by State — Average Price per kWh (EIA Data)">
+<meta property="og:description" content="See residential electricity rates for all 50 states + DC with year-over-year changes and typical monthly bills. Official EIA data, updated monthly.">
+<meta property="og:url" content="https://google.wltg.top/electricity-rates-by-state.html">
+<meta name="theme-color" content="#0b1220">
+<style>
+  :root{
+    --ink:#0b1220; --ink2:#1e293b; --muted:#64748b; --line:#e2e8f0;
+    --volt:#fbbf24; --volt-d:#d97706; --bg:#f1f5f9; --card:#ffffff;
+    --up:#dc2626; --down:#059669;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--volt-d)}
+
+  .top{background:linear-gradient(135deg,#0b1220 0%,#152238 60%,#1d2d4a 100%);color:#e2e8f0}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .logo{font-weight:800;font-size:18px;color:#fff;text-decoration:none;letter-spacing:-.02em}
+  .logo .bolt{color:var(--volt);margin-right:6px}
+  .top .tag{font-size:12px;color:#94a3b8}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px}
+
+  .hero{background:linear-gradient(160deg,#0b1220 0%,#16233d 55%,#1e3055 100%);color:#e2e8f0;padding:36px 0 96px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:
+    radial-gradient(600px 200px at 85% 20%, rgba(251,191,36,.14), transparent 60%),
+    radial-gradient(400px 160px at 15% 80%, rgba(251,191,36,.08), transparent 60%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  .crumb{font-size:13px;color:#94a3b8;margin:0 0 14px}
+  .crumb a{color:#c9d4e5;text-decoration:none}
+  h1{font-size:clamp(27px,4.6vw,38px);line-height:1.15;margin:0 0 12px;color:#fff;letter-spacing:-.02em;max-width:680px}
+  .lede{color:#9fb0c9;font-size:16.5px;margin:0;max-width:640px}
+  .lede b{color:#e2e8f0;font-weight:600}
+
+  main{padding:0 0 60px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-58px 0 26px;position:relative;z-index:2}
+  .stat{background:var(--card);border-radius:14px;box-shadow:0 12px 34px rgba(8,15,30,.16);padding:16px 18px}
+  .stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  .stat .v{font-size:clamp(20px,3.4vw,26px);font-weight:800;color:var(--volt-d);margin-top:4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .stat .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+  h2.sec{font-size:22px;margin:46px 0 6px;letter-spacing:-.015em}
+  .sec-lede{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  h3{font-size:17px;margin:24px 0 8px}
+  p{color:#37465a;margin:0 0 14px}
+
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+  .controls input[type=search]{flex:1;min-width:180px;padding:11px 14px;font-size:15px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink)}
+  .controls input[type=search]:focus{outline:none;border-color:var(--volt-d);box-shadow:0 0 0 3px rgba(217,119,6,.15)}
+  .sortbtn{padding:9px 14px;font-size:13.5px;font-weight:700;border:1.5px solid #cbd5e1;background:#fff;color:var(--ink2);border-radius:999px;cursor:pointer;white-space:nowrap}
+  .sortbtn.active{background:var(--volt);border-color:var(--volt);color:#422006}
+
+  .table-wrap{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+  th{background:#0b1220;color:#e2e8f0;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  tr.us td{background:#fffbeb;font-weight:700;border-bottom:none}
+  td .chg{font-size:12.5px;font-weight:700}
+  .chg.up{color:var(--up)}
+  .chg.down{color:var(--down)}
+  .rank{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border-radius:50%;background:#f1f5f9;color:var(--muted);font-size:12.5px;font-weight:800}
+  tr:nth-child(1) .rank, tr:nth-child(2) .rank, tr:nth-child(3) .rank{background:var(--volt);color:#422006}
+  .tbl-hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+  .how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .how ul{margin:0;padding-left:20px}
+  .how li{margin:8px 0;font-size:14.5px;color:#37465a}
+
+  .cta{background:linear-gradient(150deg,#0b1220,#16233d);border-radius:16px;padding:26px 24px;color:#e2e8f0;margin:30px 0 6px;text-align:center}
+  .cta h3{color:#fff;font-size:20px;margin:0 0 8px}
+  .cta p{color:#9fb0c9;margin:0 0 16px;font-size:14.5px}
+  .cta a.btn{display:inline-block;background:var(--volt);color:#422006;font-weight:800;font-size:15px;padding:12px 22px;border-radius:10px;text-decoration:none}
+  .cta a.btn:hover{background:#fcd34d}
+
+  details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+  details.faq summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:15px;color:var(--ink2);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-size:20px;color:var(--volt-d);font-weight:800;flex:none}
+  details.faq[open] summary::after{content:"−"}
+  details.faq .a{padding:0 18px 15px;font-size:14.5px;color:#37465a}
+  details.faq .a p{margin:0}
+
+  .src{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:0}
+  .src li{font-size:14px;color:#37465a;margin:9px 0;line-height:1.65}
+  .src li a{font-weight:600}
+  .src .who{color:var(--muted);font-size:13px}
+  .src-note{font-size:13px;color:var(--muted);margin-top:10px}
+
+  footer{background:#0b1220;color:#94a3b8;font-size:13px;padding:26px 18px;text-align:center}
+  footer .flogo{color:#fff;font-weight:800}
+  footer .bolt{color:var(--volt)}
+  footer a{color:#c9d4e5}
+
+  @media(max-width:720px){
+    .hero{padding:30px 0 88px}
+    .stats{grid-template-columns:1fr;gap:10px;margin-top:-52px}
+    h2.sec{margin-top:36px}
+    .table-wrap{border:none;border-radius:0;background:none}
+    table{border-collapse:separate;border-spacing:0 10px}
+    thead{display:none}
+    tr{display:block;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+    tr.us{border:1.5px solid var(--volt)}
+    td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:none;padding:5px 14px;text-align:right;white-space:normal}
+    td::before{content:attr(data-label);font-size:12.5px;color:var(--muted);font-weight:600;text-align:left;flex:none}
+    td:first-child{padding-top:12px;font-weight:700;font-size:15px;color:var(--ink2);text-align:left}
+    td:first-child::before{display:none}
+    td:last-child{padding-bottom:12px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "WattCost",
+      "url": "https://google.wltg.top/"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Electricity Rates by State",
+      "url": "https://google.wltg.top/electricity-rates-by-state.html",
+      "dateModified": "2027-01-02",
+      "isPartOf": {"@type": "WebSite", "name": "WattCost", "url": "https://google.wltg.top/"},
+      "description": "Average residential electricity price for all 50 U.S. states plus DC, based on official EIA data, with year-over-year changes and typical monthly bills."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Average residential electricity price by U.S. state, October 2026",
+      "description": "Residential average retail electricity price in cents per kWh for all 50 U.S. states, the District of Columbia and the U.S. average, for October 2026 and October 2025. Typical monthly bill is computed at 900 kWh, the approximate average monthly usage of a U.S. household.",
+      "creator": {"@type": "Organization", "name": "WattCost", "url": "https://google.wltg.top/"},
+      "temporalCoverage": "2025-10/2026-10",
+      "isAccessibleForFree": true,
+      "citation": "U.S. Energy Information Administration, Electric Power Monthly, Table 5.6.A (Form EIA-861M), released December 22, 2026"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"What is the average electricity rate in the United States?","acceptedAnswer":{"@type":"Answer","text":"The U.S. average residential electricity price was 18.64 cents per kWh in October 2026 (EIA preliminary estimate), up from 17.95 cents a year earlier. The final annual average for 2025 was 17.30 cents per kWh (EIA)."}},
+        {"@type":"Question","name":"Which state has the cheapest electricity in the US?","acceptedAnswer":{"@type":"Answer","text":"In October 2026, Utah had the lowest average residential electricity price among the states at 12.78 cents per kWh, followed by Tennessee (13.21 cents) and Idaho (13.25 cents). On an all-sector annual basis, North Dakota is the cheapest state at 8.2 cents per kWh (EIA, 2025)."}},
+        {"@type":"Question","name":"Which state has the most expensive electricity?","acceptedAnswer":{"@type":"Answer","text":"Hawaii has by far the most expensive electricity: 49.68 cents per kWh residential in October 2026, because most of its generation runs on imported petroleum fuels. Rhode Island (34.22 cents), California (32.78 cents) and Massachusetts (30.94 cents) follow."}},
+        {"@type":"Question","name":"Why is electricity so expensive in California and New England?","acceptedAnswer":{"@type":"Answer","text":"EIA lists the main price drivers as fuel costs, power plant costs, transmission and distribution system costs, weather and regulation. California and New England combine high generation fuel costs with heavy grid investment needs (wildfire mitigation, transmission upgrades) and strict local regulations, which pushes retail rates well above the U.S. average."}},
+        {"@type":"Question","name":"How much is a typical monthly electric bill?","acceptedAnswer":{"@type":"Answer","text":"The average U.S. household uses roughly 900 kWh per month. At the October 2026 average residential rate of 18.64 cents per kWh, that is about $168 per month. The same 900 kWh costs about $115 in Utah but about $447 in Hawaii."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://google.wltg.top/"><span class="bolt">⚡</span>WattCost</a>
+    <span class="tag">Free · No sign-up</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="crumb"><a href="https://google.wltg.top/">WattCost</a> / Electricity Rates by State</p>
+    <h1>Electricity Rates by State</h1>
+    <p class="lede">Average residential price per kWh for <b>all 50 states + DC</b>, straight from official <b>EIA data</b> — with year-over-year change and a typical monthly bill at 900 kWh.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="stats">
+    <div class="stat"><div class="k">U.S. average</div><div class="v">18.64¢/kWh</div><div class="s">Residential, Oct 2026 (EIA)</div></div>
+    <div class="stat"><div class="k">Cheapest state</div><div class="v">12.78¢/kWh</div><div class="s">Utah — hydropower &amp; low-cost generation</div></div>
+    <div class="stat"><div class="k">Most expensive</div><div class="v">49.68¢/kWh</div><div class="s">Hawaii — runs on imported oil</div></div>
+  </div>
+
+  <h2 class="sec">All 50 states + DC</h2>
+  <p class="sec-lede">Residential average price in cents per kWh. Data: <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a" target="_blank" rel="noopener">EIA Electric Power Monthly, Table 5.6.A</a> (Oct 2026 preliminary; Oct 2025 final). Typical bill assumes <strong>900 kWh/month</strong>, the approximate average U.S. household usage.</p>
+
+  <div class="controls">
+    <input type="search" id="filter" placeholder="Search a state, e.g. Texas or California…" aria-label="Filter states">
+    <button class="sortbtn active" data-sort="price-asc" type="button">Cheapest first</button>
+    <button class="sortbtn" data-sort="price-desc" type="button">Most expensive</button>
+    <button class="sortbtn" data-sort="name" type="button">A–Z</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="rateTable">
+      <thead>
+        <tr>
+          <th scope="col" style="width:44px">#</th>
+          <th scope="col">State</th>
+          <th scope="col" class="num">¢ / kWh<br>Oct 2026</th>
+          <th scope="col" class="num">vs Oct 2025</th>
+          <th scope="col" class="num">≈ Bill / month<br>(900 kWh)</th>
+        </tr>
+      </thead>
+      <tbody id="rateBody"></tbody>
+    </table>
+  </div>
+  <p class="tbl-hint">Rates are utility averages — your exact rate is on your bill. Use the <a href="https://google.wltg.top/">electricity cost calculator</a> with your own numbers for appliance-level costs.</p>
+
+  <h2 class="sec">Why rates differ by almost 4× between states</h2>
+  <p>The same air conditioner costs about <strong>3.9× more to run in Hawaii than in Utah</strong>. Four structural reasons, all documented by <a href="https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php" target="_blank" rel="noopener">EIA</a>:</p>
+  <div class="how">
+    <ul>
+      <li><strong>Fuel source:</strong> Hawaii generates most of its power from imported petroleum — the most expensive fuel on the grid. Washington and Idaho sit on cheap hydro; the Mountain West on low-cost coal and wind.</li>
+      <li><strong>Grid density:</strong> spreading transmission lines over a dense urban grid (or across 2 million people, as in Wyoming) changes per-customer cost dramatically. Long rural lines to few customers = higher rates.</li>
+      <li><strong>Generation mix &amp; plant costs:</strong> building, financing and operating plants is priced into each kWh — newer gas plants and renewable build-out raise the average in states mid-transition.</li>
+      <li><strong>Regulation:</strong> in most states a public utility commission sets rates; California and New England layer wildfire mitigation, grid-hardening and clean-energy program costs on top, which is why they sit 60–80% above the U.S. average.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">How to find <em>your</em> exact rate</h2>
+  <p>State averages hide what you actually pay. Your real rate is printed on your utility bill, usually as <strong>"Price to compare" or "Average rate per kWh"</strong> — and it often differs from the state average because:</p>
+  <div class="how">
+    <ul>
+      <li><strong>Fixed charges:</strong> most bills add a flat monthly service fee ($5–$15). Use less than average and your effective per-kWh rate is higher than the sticker rate.</li>
+      <li><strong>Delivery + supply are separate:</strong> in deregulated states (Texas, Pennsylvania, New York…) you pay a utility for delivery plus a supplier for generation — add both lines before comparing.</li>
+      <li><strong>Tiered rates:</strong> California and some other states charge more per kWh as usage climbs into higher tiers, so the marginal rate of your next kilowatt-hour can be far above the average.</li>
+      <li><strong>Time-of-use plans:</strong> peak-hour rates (late afternoon/evening) can be double the off-peak rate — run the dishwasher at night and the math changes.</li>
+    </ul>
+  </div>
+  <p>Once you have your exact rate, run it through the <a href="https://google.wltg.top/">electricity cost calculator</a> to see what any appliance really costs you per day, month and year.</p>
+
+  <div class="cta">
+    <h3>Run your own numbers</h3>
+    <p>Pick your state's rate or type the one from your bill — see appliance cost in seconds.</p>
+    <a class="btn" href="https://google.wltg.top/">⚡ Open the Electricity Cost Calculator</a>
+  </div>
+
+  <h2 class="sec">Frequently asked questions</h2>
+  <details class="faq" open>
+    <summary>What is the average electricity rate in the United States?</summary>
+    <div class="a"><p>The U.S. average residential price was <strong>18.64¢ per kWh in October 2026</strong> (EIA preliminary estimate), up from 17.95¢ in October 2025. The final annual average for 2025 was 17.30¢ per kWh (<a href="https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php" target="_blank" rel="noopener">EIA</a>).</p></div>
+  </details>
+  <details class="faq">
+    <summary>Which state has the cheapest electricity in the US?</summary>
+    <div class="a"><p>Among residential rates in October 2026, <strong>Utah is cheapest at 12.78¢/kWh</strong>, followed by Tennessee (13.21¢) and Idaho (13.25¢). On an all-sector annual basis North Dakota is lowest at 8.2¢/kWh (EIA 2025 final data).</p></div>
+  </details>
+  <details class="faq">
+    <summary>Which state has the most expensive electricity?</summary>
+    <div class="a"><p><strong>Hawaii, at 49.68¢/kWh residential (Oct 2026)</strong> — most of its generation runs on imported petroleum. Rhode Island (34.22¢), California (32.78¢) and Massachusetts (30.94¢) follow. Hawaii's residential rate is about 3.9× Utah's.</p></div>
+  </details>
+  <details class="faq">
+    <summary>Why is electricity so expensive in California and New England?</summary>
+    <div class="a"><p>EIA's list of price drivers — fuel costs, power plant costs, transmission and distribution, weather, regulation — stacks up in the same states. California and New England combine expensive generation fuels with heavy grid investments (wildfire mitigation, transmission upgrades) and strict regulation, which puts them 60–80% above the U.S. average.</p></div>
+  </details>
+  <details class="faq">
+    <summary>How much is a typical monthly electric bill?</summary>
+    <div class="a"><p>The average U.S. household uses roughly <strong>900 kWh per month</strong>. At the October 2026 average residential rate (18.64¢), that is about <strong>$168/month</strong>. The same usage costs about $115 in Utah but about $447 in Hawaii — the spread is entirely geographic.</p></div>
+  </details>
+
+  <h2 class="sec">Sources &amp; references</h2>
+  <p class="sec-lede">Every number on this page is traceable — no invented figures:</p>
+  <ul class="src">
+    <li><a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a" target="_blank" rel="noopener">EIA — Electric Power Monthly, Table 5.6.A</a> <span class="who">— average price of electricity to ultimate customers by end-use sector and state, October 2026 (preliminary) and October 2025 (final), Form EIA-861M, released December 22, 2026. All state rate figures above come from this table's Residential column.</span></li>
+    <li><a href="https://www.eia.gov/electricity/data/state/" target="_blank" rel="noopener">EIA — Historical state data</a> <span class="who">— annual average price by state; final 2025 data released October 7, 2026.</span></li>
+    <li><a href="https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php" target="_blank" rel="noopener">EIA — Electricity prices and factors affecting prices</a> <span class="who">— the price drivers cited in "Why rates differ" and the 2025 annual U.S. average (17.30¢/kWh residential).</span></li>
+    <li><a href="https://www.eia.gov/consumption/residential/" target="_blank" rel="noopener">EIA — Residential Energy Consumption Survey (RECS)</a> <span class="who">— basis for the ≈900 kWh/month typical household usage assumption used in the bill column.</span></li>
+    <li><a href="https://www.energystar.gov/products" target="_blank" rel="noopener">ENERGY STAR (U.S. EPA)</a> <span class="who">— appliance efficiency context for appliance-level cost estimates on our <a href="https://google.wltg.top/">calculator page</a>.</span></li>
+  </ul>
+  <p class="src-note">Last updated: January 2, 2027 (EIA Electric Power Monthly with data for October 2026). This page is refreshed when EIA publishes each monthly edition — final annual figures land every October.</p>
+</main>
+
+<footer>
+  <span class="flogo"><span class="bolt">⚡</span>WattCost</span> · A free electricity cost calculator. Results are estimates based on the values you enter.<br>
+  Data: U.S. EIA Electric Power Monthly · <a href="https://google.wltg.top/">Electricity Cost Calculator</a> · Last updated: January 2, 2027
+</footer>
+
+<script>
+(function(){
+  // Residential average price, cents per kWh. Oct 2026 (preliminary), Oct 2025 (final).
+  // Source: EIA Electric Power Monthly Table 5.6.A, released 2026-12-22.
+  var STATES = [
+    ["Alabama",16.80,16.70],["Alaska",28.54,26.50],["Arizona",15.46,15.55],["Arkansas",13.84,13.29],
+    ["California",32.78,33.62],["Colorado",17.04,16.08],["Connecticut",25.26,27.66],["Delaware",19.90,18.33],
+    ["District of Columbia",26.66,23.92],["Florida",15.38,15.72],["Georgia",15.11,14.51],["Hawaii",49.68,39.74],
+    ["Idaho",13.25,12.46],["Illinois",19.95,18.70],["Indiana",18.14,17.02],["Iowa",14.45,13.36],
+    ["Kansas",15.45,15.03],["Kentucky",14.17,13.48],["Louisiana",13.50,12.37],["Maine",30.44,26.56],
+    ["Maryland",22.20,22.36],["Massachusetts",30.94,31.29],["Michigan",22.84,20.47],["Minnesota",15.80,16.34],
+    ["Mississippi",15.34,14.45],["Missouri",13.46,12.79],["Montana",15.12,14.27],["Nebraska",13.73,12.74],
+    ["Nevada",13.77,13.78],["New Hampshire",29.24,27.22],["New Jersey",23.36,22.49],["New Mexico",16.15,14.72],
+    ["New York",28.59,27.00],["North Carolina",16.77,15.01],["North Dakota",13.42,12.81],["Ohio",19.77,17.77],
+    ["Oklahoma",14.66,14.52],["Oregon",16.37,16.23],["Pennsylvania",22.14,20.48],["Rhode Island",34.22,31.18],
+    ["South Carolina",16.95,15.82],["South Dakota",15.75,14.01],["Tennessee",13.21,13.08],["Texas",16.17,16.03],
+    ["Utah",12.78,13.61],["Vermont",25.77,24.65],["Virginia",17.89,16.35],["Washington",15.04,14.07],
+    ["West Virginia",16.76,16.17],["Wisconsin",18.94,18.27],["Wyoming",15.75,15.09]
+  ];
+  var US = ["U.S. average",18.64,17.95];
+  var $ = function(id){return document.getElementById(id)};
+  var mode = 'price-asc';
+  var query = '';
+
+  function chgHtml(cur, prev){
+    var pct = (cur-prev)/prev*100;
+    var sign = pct >= 0 ? '+' : '';
+    var cls = pct > 0.05 ? 'up' : (pct < -0.05 ? 'down' : '');
+    var arrow = pct > 0.05 ? '▲' : (pct < -0.05 ? '▼' : '—');
+    return '<span class="chg ' + cls + '">' + arrow + ' ' + sign + pct.toFixed(1) + '%</span>';
+  }
+  function rowHtml(r, rank){
+    var bill = r[1]*9; // 900 kWh at cents/kWh -> dollars
+    var rankCell = rank ? '<td class="num" data-label="Rank"><span class="rank">'+rank+'</span></td>'
+                        : '<td class="num" data-label=""><span class="rank">·</span></td>';
+    return '<tr'+(rank?'':' class="us"')+'>'
+      + rankCell
+      + '<td data-label="State">'+r[0]+'</td>'
+      + '<td class="num" data-label="¢/kWh (Oct 2026)">'+r[1].toFixed(2)+'¢</td>'
+      + '<td class="num" data-label="vs Oct 2025">'+chgHtml(r[1],r[2])+'</td>'
+      + '<td class="num" data-label="≈ Bill/month (900 kWh)">$'+bill.toFixed(2)+'</td>'
+      + '</tr>';
+  }
+  function render(){
+    var rows = STATES.filter(function(r){ return r[0].toLowerCase().indexOf(query) !== -1; });
+    if(mode==='price-asc') rows.sort(function(a,b){return a[1]-b[1]});
+    else if(mode==='price-desc') rows.sort(function(a,b){return b[1]-a[1]});
+    else rows.sort(function(a,b){return a[0].localeCompare(b[0])});
+    var html = '';
+    if(query==='' || US[0].toLowerCase().indexOf(query)!==-1) html += rowHtml(US,0);
+    rows.forEach(function(r,i){ html += rowHtml(r, query==='' ? i+1 : null); });
+    $('rateBody').innerHTML = html;
+  }
+  document.querySelectorAll('.sortbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.sortbtn').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      mode = btn.getAttribute('data-sort');
+      render();
+    });
+  });
+  $('filter').addEventListener('input', function(){
+    query = this.value.trim().toLowerCase();
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
