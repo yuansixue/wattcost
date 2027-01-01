@@ -239,9 +239,9 @@
             <span class="unit">/ kWh</span>
           </div>
           <select id="statePick" class="state-pick" aria-describedby="rate-hint">
-            <option value="">— Or pick a state average (EIA, approx.) —</option>
+            <option value="">— Or pick a state average (EIA, Oct 2026) —</option>
           </select>
-          <div class="hint" id="rate-hint">Type the exact rate from your bill, or pick a state above — the 2025 U.S. average residential rate was 17.30¢/kWh (<a href="https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php" target="_blank" rel="noopener">EIA</a>); state rates range from ~$0.11 (WA) to ~$0.42 (HI).</div>
+          <div class="hint" id="rate-hint">Type the exact rate from your bill, or pick a state above — U.S. average residential: 18.64¢/kWh in Oct 2026, 17.30¢/kWh 2025 annual (<a href="https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php" target="_blank" rel="noopener">EIA</a>). <a href="/electricity-rates-by-state.html">All 50 states →</a></div>
         </div>
       </div>
 
@@ -275,7 +275,7 @@
     <ol>
       <li><div><b>Find the appliance's wattage</b><span>It's printed on the label, nameplate or power adapter (e.g. "1500 W"). Or tap a row in the wattage table above to fill it in automatically.</span></div></li>
       <li><div><b>Enter how many hours per day it runs</b><span>A heater might run 4 hours a day; a fridge effectively runs about 8 (it cycles on and off). Estimate honestly — the result scales linearly.</span></div></li>
-      <li><div><b>Enter your electricity rate per kWh</b><span>Type the exact rate from your utility bill, or pick a state average from the dropdown below the rate box (rates range from ~$0.11 in Washington to ~$0.42 in Hawaii — the same appliance can cost 4× more to run depending on where you live). Results update instantly as you type — try changing the numbers to compare appliances.</span></div></li>
+      <li><div><b>Enter your electricity rate per kWh</b><span>Type the exact rate from your utility bill, or pick a state average from the dropdown below the rate box (latest EIA state averages range from ~$0.13 in Tennessee to ~$0.50 in Hawaii — the same appliance can cost 4× more to run depending on where you live; see the full <a href="/electricity-rates-by-state.html">50-state rates table</a>). Results update instantly as you type — try changing the numbers to compare appliances.</span></div></li>
     </ol>
   </div>
 
@@ -330,7 +330,7 @@
 
 <footer>
   <span class="flogo"><span class="bolt">⚡</span>WattCost</span> · A free electricity cost calculator. Results are estimates based on the values you enter.<br>
-  Rate data: U.S. EIA (2025 annual averages) · Last updated: January 2, 2027
+  Rate data: U.S. EIA · <a href="/electricity-rates-by-state.html" style="color:#c9d4e5">Electricity rates by state</a> · Last updated: January 2, 2027
 </footer>
 
 <script>
@@ -357,11 +357,11 @@
   ];
   var $ = function(id){return document.getElementById(id)};
   var STATES = [
-    ["US average", 0.17], ["Alabama", 0.15], ["Arizona", 0.15], ["California", 0.33],
-    ["Colorado", 0.14], ["Florida", 0.15], ["Georgia", 0.14], ["Hawaii", 0.42],
-    ["Illinois", 0.17], ["Massachusetts", 0.31], ["Michigan", 0.18], ["New York", 0.26],
-    ["North Carolina", 0.13], ["Ohio", 0.16], ["Oregon", 0.13], ["Pennsylvania", 0.18],
-    ["Tennessee", 0.13], ["Texas", 0.15], ["Washington", 0.11]
+    ["U.S. average (Oct 2026)", 0.19], ["Alabama", 0.17], ["Arizona", 0.15], ["California", 0.33],
+    ["Colorado", 0.17], ["Florida", 0.15], ["Georgia", 0.15], ["Hawaii", 0.50],
+    ["Illinois", 0.20], ["Massachusetts", 0.31], ["Michigan", 0.23], ["New York", 0.29],
+    ["North Carolina", 0.17], ["Ohio", 0.20], ["Oregon", 0.16], ["Pennsylvania", 0.22],
+    ["Tennessee", 0.13], ["Texas", 0.16], ["Washington", 0.15]
   ];
   function fmt(n){return '$' + n.toFixed(2)}
   function calc(){
@@ -401,7 +401,7 @@
   }
   function fillStateSelect(){
     var sel = $('statePick');
-    sel.innerHTML = '<option value="">— Or pick a state average (EIA, approx.) —</option>';
+    sel.innerHTML = '<option value="">— Or pick a state average (EIA, Oct 2026) —</option>';
     STATES.forEach(function(st, i){
       var o = document.createElement('option');
       o.value = i;
