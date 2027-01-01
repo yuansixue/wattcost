@@ -57,6 +57,10 @@
   input[type=number]:focus,select:focus{outline:none;border-color:var(--volt-d);box-shadow:0 0 0 3px rgba(217,119,6,.15)}
   .unit{font-size:14px;color:var(--muted);white-space:nowrap;font-weight:600}
   .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .chips button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border:1px solid #cbd5e1;background:#fff;border-radius:999px;cursor:pointer;color:var(--ink2)}
+  .chips button:hover{border-color:#ca8a04;background:#fffbeb}
+  .chips button.on{background:#0b1220;color:#fff;border-color:#0b1220}
 
   /* results panel — "electric meter" look */
   .results{background:linear-gradient(150deg,#0b1220,#16233d);border-radius:12px;padding:20px;color:#e2e8f0}
@@ -227,7 +231,8 @@
             <input type="number" id="rate" value="0.17" min="0" step="any" inputmode="decimal" aria-describedby="rate-hint">
             <span class="unit">/ kWh</span>
           </div>
-          <div class="hint" id="rate-hint">Printed on your utility bill. US average ≈ $0.17/kWh.</div>
+          <div class="hint" id="rate-hint">Printed on your utility bill. State averages below (EIA, approx.).</div>
+          <div class="chips" id="stateChips" role="group" aria-label="Quick-pick state electricity rates"></div>
         </div>
       </div>
 
@@ -261,7 +266,7 @@
     <ol>
       <li><div><b>Find the appliance's wattage</b><span>It's printed on the label, nameplate or power adapter (e.g. "1500 W"). Or tap a row in the wattage table above to fill it in automatically.</span></div></li>
       <li><div><b>Enter how many hours per day it runs</b><span>A heater might run 4 hours a day; a fridge effectively runs about 8 (it cycles on and off). Estimate honestly — the result scales linearly.</span></div></li>
-      <li><div><b>Enter your electricity rate per kWh</b><span>Copy the "price per kWh" from your utility bill. US average ≈ $0.17. Results update instantly as you type — try changing the numbers to compare appliances.</span></div></li>
+      <li><div><b>Enter your electricity rate per kWh</b><span>Copy the "price per kWh" from your utility bill, or tap a state average below the rate box (rates range from ~$0.11 in Washington to ~$0.42 in Hawaii — the same appliance can cost 4× more to run depending on where you live). Results update instantly as you type — try changing the numbers to compare appliances.</span></div></li>
     </ol>
   </div>
 
@@ -327,8 +332,10 @@
     ["Water heater (electric)", 4500]
   ];
   var $ = function(id){return document.getElementById(id)};
-  var h = parseFloat($('hours').value)||0;
-  var r = parseFloat($('rate').value)||0;
+  var STATES = [
+    ["US avg", 0.17], ["CA", 0.33], ["NY", 0.26], ["TX", 0.15], ["FL", 0.15],
+    ["GA", 0.14], ["AZ", 0.15], ["WA", 0.11], ["MA", 0.31], ["HI", 0.42]
+  ];
   function fmt(n){return '$' + n.toFixed(2)}
   function calc(){
     var p = parseFloat($('power').value)||0;
@@ -349,7 +356,9 @@
     body.innerHTML = '';
     data.forEach(function(row){
       var name = row[0], w = row[1];
-      var monthly = (w/1000)*h*30*r;
+      var hh = parseFloat($('hours').value)||0;
+      var rr = parseFloat($('rate').value)||0;
+      var monthly = (w/1000)*hh*30*rr;
       var tr = document.createElement('tr');
       tr.className = 'pick';
       tr.title = 'Tap to use ' + w + ' W';
@@ -363,11 +372,27 @@
       body.appendChild(tr);
     });
   }
+  function renderChips(){
+    var box = $('stateChips');
+    box.innerHTML = '';
+    var cur = parseFloat($('rate').value)||0;
+    STATES.forEach(function(st){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = st[0] + ' $' + st[1].toFixed(2);
+      if (Math.abs(cur - st[1]) < 0.001) b.className = 'on';
+      b.addEventListener('click', function(){
+        $('rate').value = st[1];
+        calc(); renderTable(); renderChips();
+      });
+      box.appendChild(b);
+    });
+  }
   ['power','unit','hours','rate'].forEach(function(id){
-    $(id).addEventListener('input', function(){ if(id==='hours'||id==='rate') renderTable(); calc(); });
-    $(id).addEventListener('change', function(){ if(id==='hours'||id==='rate') renderTable(); calc(); });
+    $(id).addEventListener('input', function(){ if(id==='hours'||id==='rate'){ renderTable(); if(id==='rate') renderChips(); } calc(); });
+    $(id).addEventListener('change', function(){ if(id==='hours'||id==='rate'){ renderTable(); if(id==='rate') renderChips(); } calc(); });
   });
-  renderTable(); calc();
+  renderTable(); renderChips(); calc();
 })();
 </script>
 </body>
